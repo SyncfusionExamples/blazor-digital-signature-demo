@@ -1,0 +1,70 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+@using DGSignature.Data
+@using System.IO
+
+@inject PdfDigitalSignatureService pdfDigitalSignatureService
+@inject Microsoft.JSInterop.IJSRuntime JS
+@inject IWebHostEnvironment Environment
+
+<h2 style="float:left">Digital Signature Blazor Demo</h2>
+
+<SfButton OnClick="@OnCompleteSignClick" CssClass="right-align">
+    Complete Signing
+</SfButton>
+
+<SfPdfViewer2 DocumentPath="@DocumentPath"
+              ID="pdfviewer"
+              Height="850px"
+              Width="100%"
+              @ref="pdfViewer">
+</SfPdfViewer2>
+
+@code {
+    private string DocumentPath { get; set; } = string.Empty;
+
+    private SfPdfViewer2? pdfViewer;
+
+    protected override void OnInitialized()
+    {
+        string pdfPath = Path.Combine(
+            Environment.WebRootPath,
+            "input-data",
+            "RentalAgreement.pdf");
+
+        if (!File.Exists(pdfPath))
+        {
+            throw new FileNotFoundException(
+                "Sample PDF document was not found.",
+                pdfPath);
+        }
+
+        byte[] pdfBytes = File.ReadAllBytes(pdfPath);
+
+        DocumentPath = "data:application/pdf;base64," +
+            Convert.ToBase64String(pdfBytes);
+    }
+
+    private async Task OnCompleteSignClick(MouseEventArgs args)
+    {
+        if (pdfViewer is null)
+        {
+            return;
+        }
+
+        byte[]? documentContent = await pdfViewer.GetDocumentAsync();
+
+        if (documentContent is null || documentContent.Length == 0)
+        {
+            Console.WriteLine("PDF document is not loaded.");
+            return;
+        }
+
+        using (MemoryStream memoryStream =
+            pdfDigitalSignatureService.AddDigitalSignature(documentContent))
+        {
+            await JS.SaveAs("SignedPdf.pdf", memoryStream.ToArray());
+        }
+    }
+}
