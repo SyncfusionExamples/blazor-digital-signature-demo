@@ -21,12 +21,12 @@ The sample focuses on integrating Syncfusion PDF viewing and digital-signature c
 
 ## Prerequisites
 
-- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or [Visual Studio Code](https://code.visualstudio.com/)
-- [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet) compatible with the project's target framework
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/), or [Visual Studio Code](https://code.visualstudio.com/) with the C# Dev Kit extension
 
 ## How to Run the Project
 
-**Visual Studio 2022**
+**Visual Studio 2026**
 
 1. Clone or download the repository.
 2. Open the `DGSignature.sln` solution file.
@@ -50,7 +50,7 @@ dotnet run
 ## Project Structure
 
 - `Data/PdfDigitalSignatureService.cs` - Service responsible for flattening annotations and form fields, loading the certificate, applying the digital signature, and generating the signed PDF document.
-- `Pages/Index.razor` - Main sample page that hosts the `SfPdfViewerServer` component, displays the PDF document, and provides the **Complete Signing** action.
+- `Components/Pages/Index.razor` - Main sample page that hosts the `SfPdfViewerServer` component, displays the PDF document, and provides the **Complete Signing** action.
 - `wwwroot/input-data/RentalAgreement.pdf` - Sample PDF document loaded into the PDF Viewer for review and signing.
 - `wwwroot/input-data/DemoRootCertificate.pfx` - Digital certificate file used to create and apply the PDF digital signature.
 
